@@ -1,10 +1,13 @@
-# Roblox OAuth 2.0 / OpenID Connect com Luau + Zune
+# Roblox OAuth 2.0 / OpenID Connect
 
 [![Get it on GitHub](https://raw.githubusercontent.com/rubenpgrady/get-it-on-github/refs/heads/main/get-it-on-github.png)](https://github.com/TheMeltz/RobloxOAuth)
 
-Demonstração mínima, funcional e segura de autenticação **OAuth 2.0 + OpenID Connect (OIDC)** com o Roblox em uma aplicação web externa escrita exclusivamente em **Luau** usando o runtime **Zune** — sem depender do Roblox Studio, de Node.js/Python ou de serviços externos pagos.
+Demonstração mínima, funcional e segura de autenticação **OAuth 2.0 + OpenID Connect (OIDC)** com o Roblox — sem frameworks de frontend, sem banco de dados e sem hospedagem externa.
 
-> Este repositório é uma implementação de referência técnica. Para o diagnóstico detalhado de compatibilidade, decisões arquiteturais (ADRs) e limitações da stack, consulte [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+Este repositório traz **duas versões do backend** que compartilham a mesma interface em `public/`:
+
+- **TypeScript + Node.js 22+ (`node-ts/`):** versão enxuta (apenas 4 arquivos e zero dependências de runtime). Veja [node-ts/README.md](node-ts/README.md).
+- **Luau + Zune (raiz):** implementação de referência completa em Luau fora do Roblox Studio. Documentação técnica abaixo e em [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ---
 
@@ -25,6 +28,7 @@ Esta demonstração solicita apenas o mínimo necessário:
 
 - `openid`: ativa o OpenID Connect (`id_token` e claim `sub`).
 - `profile`: permite obter username, display name e URL do avatar em `GET /oauth/v1/userinfo`.
+- `user.social:read` *(opcional)*: demonstra a leitura de redes sociais vinculadas (`socialNetworkProfiles`) em `GET /cloud/v2/users/{userId}`.
 
 Escopos adicionais (como Data Stores, Messaging Service, Assets ou Groups) são **permissões de acesso a recursos Open Cloud** e não são necessários apenas para autenticar o usuário.
 
@@ -65,6 +69,7 @@ Escopos adicionais (como Data Stores, Messaging Service, Assets ou Groups) são 
 5. Em **Selected Scopes**, adicione apenas:
    - `openid`
    - `profile`
+   - `user.social:read` *(opcional, para o botão de redes sociais)*
 6. Salve a aplicação e copie:
    - **Client ID** (`ROBLOX_CLIENT_ID`)
    - **Client Secret** (`ROBLOX_CLIENT_SECRET`) — exibido apenas na criação/rotação; guarde com segurança.
@@ -86,7 +91,7 @@ ROBLOX_CLIENT_SECRET=seu_client_secret_real
 ROBLOX_REDIRECT_URI=http://localhost:3000/callback
 PORT=3000
 HOST=127.0.0.1
-ROBLOX_SCOPES=openid profile
+ROBLOX_SCOPES=openid profile user.social:read
 COOKIE_SECURE=false
 ```
 
