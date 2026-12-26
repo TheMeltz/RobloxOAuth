@@ -1,5 +1,7 @@
 # Roblox OAuth 2.0 / OpenID Connect com Luau + Zune
 
+[![Get it on GitHub](https://raw.githubusercontent.com/rubenpgrady/get-it-on-github/refs/heads/main/get-it-on-github.png)](https://github.com/TheMeltz/RobloxOAuth)
+
 Demonstração mínima, funcional e segura de autenticação **OAuth 2.0 + OpenID Connect (OIDC)** com o Roblox em uma aplicação web externa escrita exclusivamente em **Luau** usando o runtime **Zune** — sem depender do Roblox Studio, de Node.js/Python ou de serviços externos pagos.
 
 > Este repositório é uma implementação de referência técnica. Para o diagnóstico detalhado de compatibilidade, decisões arquiteturais (ADRs) e limitações da stack, consulte [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
