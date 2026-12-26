@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Entrar com Roblox — OAuth 2.0</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <main class="page">
+    <section class="card" aria-live="polite">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect x="6" y="6" width="20" height="20" rx="4" transform="rotate(14 16 16)" fill="currentColor" />
+            <rect x="13" y="13" width="6" height="6" rx="1.2" transform="rotate(14 16 16)" class="mark-cutout" />
+          </svg>
+        </div>
+      </div>
+
+      <div id="alert-box" class="alert hidden" role="alert">
+        <div class="alert-body">
+          <strong id="alert-title">Aviso</strong>
+          <p id="alert-message"></p>
+        </div>
+        <button id="alert-close" class="alert-close" type="button" aria-label="Fechar aviso">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="loading-view" class="state-view state-loading">
+        <div class="spinner" aria-hidden="true"></div>
+        <p class="muted">Verificando sessão...</p>
+      </div>
+
+      <div id="logged-out-view" class="state-view hidden">
+        <header class="hero-copy">
+          <h1>Entrar com Roblox</h1>
+          <p class="lead">
+            Autenticação segura via OAuth 2.0 e OpenID Connect.
+            Sua senha nunca é compartilhada com esta aplicação.
+          </p>
+        </header>
+
+        <a id="login-btn" class="btn btn-primary" href="/auth/login">
+          <span>Continuar com Roblox</span>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </a>
+
+        <p class="scopes-line">
+          Permissões: <code>openid</code>, <code>profile</code> e <code>user.social:read</code>
+        </p>
+      </div>
+
+      <div id="logged-in-view" class="state-view hidden">
+        <div class="profile">
+          <div id="avatar-wrap" class="avatar-wrap">
+            <div id="avatar-fallback" class="avatar avatar-fallback" aria-hidden="true">?</div>
+          </div>
+
+          <h1 id="user-display-name" class="profile-name">—</h1>
+          <p id="user-username" class="profile-handle">@—</p>
+
+          <div class="verified-pill">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            <span>Identidade validada</span>
+          </div>
+        </div>
+
+        <dl class="ledger">
+          <div class="ledger-row">
+            <dt>ID Roblox</dt>
+            <dd id="user-sub">—</dd>
+          </div>
+          <div class="ledger-row">
+            <dt>Escopos</dt>
+            <dd id="session-scopes">—</dd>
+          </div>
+          <div class="ledger-row">
+            <dt>Sessão expira em</dt>
+            <dd id="session-expires">—</dd>
+          </div>
+          <div class="ledger-row">
+            <dt>Token expira em</dt>
+            <dd id="token-expires">—</dd>
+          </div>
+        </dl>
+
+        <div class="extra-section">
+          <div class="extra-header">
+            <span class="extra-title">Redes sociais <code>user.social:read</code></span>
+            <button id="load-social-btn" class="btn-inline" type="button">Carregar</button>
+          </div>
+          <p id="social-status" class="extra-status hidden"></p>
+          <ul id="social-list" class="ledger extra-list hidden"></ul>
+        </div>
+
+        <div id="session-note" class="notice hidden"></div>
+
+        <div class="actions">
+          <button id="refresh-profile-btn" class="btn btn-secondary" type="button">
+            Atualizar perfil
+          </button>
+          <button id="refresh-token-btn" class="btn btn-secondary" type="button">
+            Renovar token
+          </button>
+        </div>
+
+        <div class="actions-logout">
+          <button id="logout-local-btn" class="btn btn-ghost" type="button">
+            Sair
+          </button>
+          <button id="logout-revoke-btn" class="btn btn-danger-ghost" type="button">
+            Sair e revogar
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Tokens mantidos apenas no backend · Sessão local em memória</p>
+    </footer>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

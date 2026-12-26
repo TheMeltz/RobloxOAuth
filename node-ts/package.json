@@ -1,0 +1,15 @@
+{
+  "name": "roblox-oauth-node-ts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Versão enxuta em TypeScript + Node.js da demonstração OAuth 2.0 / OpenID Connect do Roblox (zero dependências de runtime).",
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "scripts": {
+    "start": "node --experimental-strip-types src/server.ts",
+    "dev": "node --watch --experimental-strip-types src/server.ts",
+    "test": "node --experimental-strip-types --test tests/oauth.test.ts"
+  }
+}

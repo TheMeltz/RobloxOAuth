@@ -1,0 +1,2 @@
+[workspace]
+scripts = { start = "zune run src/main.luau", dev = "zune watch src/main.luau", test = "zune test tests/run_tests.luau" }

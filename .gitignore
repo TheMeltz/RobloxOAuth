@@ -1,0 +1,23 @@
+# Segredos e configuracao local
+.env
+.env.local
+.env.*.local
+node-ts/.env
+
+# Cache local do Impeccable (manter PRODUCT.md e .impeccable/config.json)
+.impeccable/hook.cache.json
+
+# Rascunho do tutorial (nao versionado no repositorio publico)
+tutorial/
+
+# Logs e arquivos temporarios
+*.log
+tmp/
+.cache/
+
+# Sistema operacional e editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
